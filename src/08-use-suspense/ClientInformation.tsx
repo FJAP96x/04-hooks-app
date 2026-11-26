@@ -1,0 +1,24 @@
+import { use, type Usable } from 'react';
+import { type User } from './api/get-user.action';
+
+interface Props {
+  getUser: Usable<User>;
+}
+
+export const ClientInformation = ({ getUser }: Props) => {
+  const user = use(getUser);
+
+  // useEffect(() => { //? otra opcion con usable porque un useEffect no es async
+  //   getUserAction(id).then((user) => {});
+  // }, [id]);
+
+  return (
+    <div className='flex flex-col gap-4 bg-gradient'>
+      <h2 className='text-4xl font-thin text-white'>
+        {user.name} - #{user.id}
+      </h2>
+      <p className='text-white text-2xl'>{user.location}</p>
+      <p className='text-white text-xl'>{user.role}</p>
+    </div>
+  );
+};
